@@ -1,0 +1,60 @@
+name: Publish to PyPI (PEP 740 OIDC Trusted Publisher)
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-verify:
+    name: Build & Verify Zero-Dep Dist
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build wheel and sdist
+        run: |
+          python -m pip install --upgrade pip build pytest
+          python -m build --outdir dist ./python
+      - name: Smoke-test isolated zero-dependency wheel install
+        run: |
+          python -m venv /tmp/smoke-venv
+          /tmp/smoke-venv/bin/pip install --no-deps dist/*.whl
+          /tmp/smoke-venv/bin/python -c "import veribox; print(veribox.__version__)"
+          /tmp/smoke-venv/bin/veribox --help
+          /tmp/smoke-venv/bin/pip install pytest
+          /tmp/smoke-venv/bin/pytest -q python/tests
+      - name: Upload distribution artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: veribox-dist
+          path: dist/
+
+  pypi-publish:
+    name: Publish to PyPI via OIDC Trusted Publishing (PEP 740)
+    needs: [build-and-verify]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/veribox
+    permissions:
+      id-token: write
+      attestations: write
+    steps:
+      - name: Download distribution artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: veribox-dist
+          path: dist/
+      - name: Publish distributions to PyPI (OIDC, zero static tokens, PEP 740 attestations)
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist/
+          attestations: true

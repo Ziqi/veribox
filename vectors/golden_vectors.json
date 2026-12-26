@@ -1,0 +1,318 @@
+{
+  "spec": "veribox/v0.1",
+  "vectors": [
+    {
+      "id": "V01_valid_mcp_single",
+      "category": "valid",
+      "description": "Valid single genesis mcp.tool_call.v1 receipt with inline arguments digest verification and pinned key",
+      "mode": "chain",
+      "trusted_keys": [
+        "d3bocLkzVPKgskwj8qNsxOgOIjIYwbl5Jv3QGDlqK5s"
+      ],
+      "receipts_raw": [
+        "{\"body\":{\"arguments\":{\"query\":\"SELECT count(*) FROM invoices\",\"readonly\":true},\"arguments_sha256\":\"3509a9ef8579606de290507a421e29303a6d8d533901e6052dfccbcdb2256ab6\",\"call_id\":\"call-001\",\"decision\":\"allow\",\"is_error\":false,\"latency_ms\":12,\"mcp_protocol_version\":\"2026-07-28\",\"policy_id\":\"cedar:prod-mcp-v1\",\"result_sha256\":\"90f11e42fd7a76398d45de75d868c8fbeb8301cb3df9257be64418ecbe5f354d\",\"server_name\":\"vault-mcp\",\"tool_name\":\"ledger_query\"},\"prev_receipt_sha256\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"profile\":\"mcp.tool_call.v1\",\"receipt_sha256\":\"a88d5c93d7bc02036b97573215f3741df554fe75979a3a8ff79e7e18bcdc4424\",\"seq\":0,\"session_id\":\"sess-v01\",\"signature\":{\"alg\":\"Ed25519\",\"key_id\":\"ed25519:0a5b67549542c9a5\",\"public_key\":\"d3bocLkzVPKgskwj8qNsxOgOIjIYwbl5Jv3QGDlqK5s\",\"sig\":\"Qe6k3v9ale5iDbmlAm0kygaCBswW3d-HJAh03yLWpZ2_f32OyXsmCpClo4fWuWtQkMVDAtS7YGOU9jfksNs3AQ\"},\"spec\":\"veribox/v0.1\",\"ts\":\"2026-12-24T08:00:00Z\"}"
+      ],
+      "expect_ok": true,
+      "expect_head_sha256": "a88d5c93d7bc02036b97573215f3741df554fe75979a3a8ff79e7e18bcdc4424"
+    },
+    {
+      "id": "V02_valid_mcp_3chain",
+      "category": "valid",
+      "description": "Valid 3-receipt MCP hash chain (allow, allow, deny) verified against signed checkpoint",
+      "mode": "chain",
+      "trusted_keys": [
+        "d3bocLkzVPKgskwj8qNsxOgOIjIYwbl5Jv3QGDlqK5s"
+      ],
+      "receipts_raw": [
+        "{\"body\":{\"arguments\":{\"dir\":\"/workspace\"},\"arguments_sha256\":\"2fb7db606f6f1cb521541fb584b19d434286b036d72397c35b1302c51d090763\",\"call_id\":\"call-1\",\"decision\":\"allow\",\"is_error\":false,\"latency_ms\":12,\"mcp_protocol_version\":\"2026-07-28\",\"policy_id\":\"cedar:prod-mcp-v1\",\"result_sha256\":\"0c07187ea6d064441225b3cba26a7b1e8bc702fcf332b457dae8e26892ba68a6\",\"server_name\":\"vault-mcp\",\"tool_name\":\"list_files\"},\"prev_receipt_sha256\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"profile\":\"mcp.tool_call.v1\",\"receipt_sha256\":\"4baf7f9e437e77b64c095c36776af07b914b6b632b161cca5aba68590dec208c\",\"seq\":0,\"session_id\":\"sess-v02\",\"signature\":{\"alg\":\"Ed25519\",\"key_id\":\"ed25519:0a5b67549542c9a5\",\"public_key\":\"d3bocLkzVPKgskwj8qNsxOgOIjIYwbl5Jv3QGDlqK5s\",\"sig\":\"OAmD9T5JvGRAuT59aKcQ0-yiLScxCVFB0VnE74VFLDFm4uBXsJbO5f6OGN0bd28LDR1C08DqwSs_jor7o6T3Bg\"},\"spec\":\"veribox/v0.1\",\"ts\":\"2026-12-24T08:01:00Z\"}",
+        "{\"body\":{\"arguments\":{\"path\":\"/workspace/invoice.pdf\"},\"arguments_sha256\":\"e5e815e1723b38071ea5db11492a49ba0d6cc7968fe23880ab5b291da79071e3\",\"call_id\":\"call-2\",\"decision\":\"allow\",\"is_error\":false,\"latency_ms\":12,\"mcp_protocol_version\":\"2026-07-28\",\"policy_id\":\"cedar:prod-mcp-v1\",\"result_sha256\":\"24e22b9e746195ef8351293f7e6bbd6dadafa9b576da1896a081171391dd6114\",\"server_name\":\"vault-mcp\",\"tool_name\":\"read_file\"},\"prev_receipt_sha256\":\"4baf7f9e437e77b64c095c36776af07b914b6b632b161cca5aba68590dec208c\",\"profile\":\"mcp.tool_call.v1\",\"receipt_sha256\":\"cf758b229b89e293c1a4920d8b47aee174ac1d32f411c2e22404348fbe39929c\",\"seq\":1,\"session_id\":\"sess-v02\",\"signature\":{\"alg\":\"Ed25519\",\"key_id\":\"ed25519:0a5b67549542c9a5\",\"public_key\":\"d3bocLkzVPKgskwj8qNsxOgOIjIYwbl5Jv3QGDlqK5s\",\"sig\":\"DURlEIlAWLklNii9aDCEuzCLu7BLSeCnXcdSY_D-Z4ybFeIWDgSizLI0JCzITX2vUEkyOOONZ5DZQ0WPrIY7CA\"},\"spec\":\"veribox/v0.1\",\"ts\":\"2026-12-24T08:01:02Z\"}",
+        "{\"body\":{\"arguments\":{\"target\":\"prod\"},\"arguments_sha256\":\"684a267cc42276e1e5bde027b566f42ac6786009fc8952c16247c4b6751aa050\",\"call_id\":\"call-3\",\"decision\":\"deny\",\"is_error\":false,\"latency_ms\":12,\"mcp_protocol_version\":\"2026-07-28\",\"policy_id\":\"cedar:prod-mcp-v1\",\"result_sha256\":\"c0001ba5ab8d792d78c7fd6fa65d8cf92677f3b53c5eb2ae1bdb75fe71045b70\",\"server_name\":\"vault-mcp\",\"tool_name\":\"delete_database\"},\"prev_receipt_sha256\":\"cf758b229b89e293c1a4920d8b47aee174ac1d32f411c2e22404348fbe39929c\",\"profile\":\"mcp.tool_call.v1\",\"receipt_sha256\":\"53226b8d9c45e18dac5a09f19f0718b424ac8e92f872c47b448cee9e71d37ac6\",\"seq\":2,\"session_id\":\"sess-v02\",\"signature\":{\"alg\":\"Ed25519\",\"key_id\":\"ed25519:0a5b67549542c9a5\",\"public_key\":\"d3bocLkzVPKgskwj8qNsxOgOIjIYwbl5Jv3QGDlqK5s\",\"sig\":\"5Z64TJzy2mCPubwgafiY4_v7Rluso6FOFPWf3jGMMQutI0TKiHehaSOA1EKds5suc_xwgWQr-ef8J9Yp66uTBg\"},\"spec\":\"veribox/v0.1\",\"ts\":\"2026-12-24T08:01:05Z\"}"
+      ],
+      "checkpoint_raw": "{\"count\":3,\"head_receipt_sha256\":\"53226b8d9c45e18dac5a09f19f0718b424ac8e92f872c47b448cee9e71d37ac6\",\"head_seq\":2,\"sealed_at\":\"2026-12-24T08:01:05Z\",\"session_id\":\"sess-v02\",\"signature\":{\"alg\":\"Ed25519\",\"key_id\":\"ed25519:0a5b67549542c9a5\",\"public_key\":\"d3bocLkzVPKgskwj8qNsxOgOIjIYwbl5Jv3QGDlqK5s\",\"sig\":\"7a7kJbz1oUzoUAxzk_3LcVjFnetwf7M4_rn8TjofxElv9rK5UII0fROdAV0I6CNyZ02lcAdu9UbiFvIs94j1BA\"},\"spec\":\"veribox/v0.1\",\"type\":\"checkpoint\"}",
+      "expect_ok": true,
+      "expect_head_sha256": "53226b8d9c45e18dac5a09f19f0718b424ac8e92f872c47b448cee9e71d37ac6"
+    },
+    {
+      "id": "V03_valid_payment_apop",
+      "category": "valid",
+      "description": "Valid payment.mandate.v1 receipt with UnionPay APOP four-element evidence within ceiling and expiry",
+      "mode": "chain",
+      "trusted_keys": [
+        "d3bocLkzVPKgskwj8qNsxOgOIjIYwbl5Jv3QGDlqK5s"
+      ],
+      "receipts_raw": [
+        "{\"body\":{\"amount_minor\":12800,\"apop_elements\":{\"agent_id\":\"agent-procurement-07\",\"auth_channel\":\"unionpay_apop_fido2\",\"merchant_id\":\"898310158120001\",\"order_hash\":\"91b3ff6ed82da4b4158981288b5a381a3afb13e199adc9e1e9c204cb4a61e22a\"},\"currency\":\"CNY\",\"expires_at\":\"2026-12-24T09:00:00Z\",\"human_approval_ref\":\"webauthn:sha256:9f86d081884c7d65\",\"intent_sha256\":\"779895073366727b77bf19106da710635e3d46dd7269c85b1d5241316d741b23\",\"mandate_id\":\"mnd-20261224-001\",\"max_amount_minor\":50000,\"payee_id\":\"merchant:cloud-compute-01\",\"payer_id_hash\":\"7287258193c5621648c77d26097a86bac8df85d393e9f05158dcc1f0f1e4d090\",\"rail\":\"apop\"},\"prev_receipt_sha256\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"profile\":\"payment.mandate.v1\",\"receipt_sha256\":\"bc7398df1e03bd6dc3b7ed86cd30a7c578ba0abd0508e8d8c69d78fec7f1ebfc\",\"seq\":0,\"session_id\":\"sess-v03-apop\",\"signature\":{\"alg\":\"Ed25519\",\"key_id\":\"ed25519:0a5b67549542c9a5\",\"public_key\":\"d3bocLkzVPKgskwj8qNsxOgOIjIYwbl5Jv3QGDlqK5s\",\"sig\":\"g4rYNUr4DYRMp61f9ssS0mQrFt7D6Fn9sti5G6nJWJh0PNE3gPxy8pErfrpkEA3ItsyO-ppw67LsQdtuTq-RCw\"},\"spec\":\"veribox/v0.1\",\"ts\":\"2026-12-24T08:10:00Z\"}"
+      ],
+      "expect_ok": true,
+      "expect_head_sha256": "bc7398df1e03bd6dc3b7ed86cd30a7c578ba0abd0508e8d8c69d78fec7f1ebfc"
+    },
+    {
+      "id": "V04_valid_payment_visa_ce3",
+      "category": "valid",
+      "description": "Valid payment.mandate.v1 receipt with Visa CE 3.0 evidence at exact amount ceiling and expiry boundary",
+      "mode": "chain",
+      "trusted_keys": [
+        "d3bocLkzVPKgskwj8qNsxOgOIjIYwbl5Jv3QGDlqK5s"
+      ],
+      "receipts_raw": [
+        "{\"body\":{\"amount_minor\":5000,\"ce3_evidence\":{\"device_fingerprint_sha256\":\"8543416aafbae1121421d5c34f98ce10606734c68c579f2d88694624482f50ff\",\"ip_hash\":\"94b2315b1c4655b6eb136f163db92a5e38a792b73e61321aa851286a799c8712\",\"prior_txn_ids\":[\"txn_20260701_a\",\"txn_20260819_b\"]},\"currency\":\"USD\",\"expires_at\":\"2026-12-24T08:15:00Z\",\"human_approval_ref\":\"webauthn:sha256:9f86d081884c7d65\",\"intent_sha256\":\"8cc9b467ca6273815bb9cceb20c31422893837124159cbefb634628dcbbeb85e\",\"mandate_id\":\"mnd-20261224-001\",\"max_amount_minor\":5000,\"payee_id\":\"merchant:cloud-compute-01\",\"payer_id_hash\":\"7287258193c5621648c77d26097a86bac8df85d393e9f05158dcc1f0f1e4d090\",\"rail\":\"visa_ce3\"},\"prev_receipt_sha256\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"profile\":\"payment.mandate.v1\",\"receipt_sha256\":\"a30714c11405a4bb56f77589821f4ded1a5ab9c1af3cfc89f29b21457bc8f27e\",\"seq\":0,\"session_id\":\"sess-v04-ce3\",\"signature\":{\"alg\":\"Ed25519\",\"key_id\":\"ed25519:0a5b67549542c9a5\",\"public_key\":\"d3bocLkzVPKgskwj8qNsxOgOIjIYwbl5Jv3QGDlqK5s\",\"sig\":\"AH2f8H2xxzmqvU5ncExRfZ45wkjvltJ6_uSCuFx4C7gastimFt_UMTLCyM16oNkRFUmY2nPUmVGX3BT_Uf5wDQ\"},\"spec\":\"veribox/v0.1\",\"ts\":\"2026-12-24T08:15:00Z\"}"
+      ],
+      "expect_ok": true,
+      "expect_head_sha256": "a30714c11405a4bb56f77589821f4ded1a5ab9c1af3cfc89f29b21457bc8f27e"
+    },
+    {
+      "id": "V05_valid_mixed_chain_prefix_continuity",
+      "category": "valid",
+      "description": "Valid 3-receipt mixed-profile chain (MCP -\u003e Payment -\u003e MCP) verified against earlier seq=1 checkpoint",
+      "mode": "chain",
+      "trusted_keys": [
+        "d3bocLkzVPKgskwj8qNsxOgOIjIYwbl5Jv3QGDlqK5s"
+      ],
+      "receipts_raw": [
+        "{\"body\":{\"arguments_sha256\":\"5fbb035a40c7a272107a0af55ab6b0547196a566608bf57bb8b0d7c890514c37\",\"call_id\":\"call-quote\",\"decision\":\"allow\",\"is_error\":false,\"latency_ms\":12,\"mcp_protocol_version\":\"2026-07-28\",\"policy_id\":\"cedar:prod-mcp-v1\",\"result_sha256\":\"51347fdf8aeb4d5b05b38cfdecdbfc830cc49e6951833f28b174aa345cc4c85f\",\"server_name\":\"vault-mcp\",\"tool_name\":\"fetch_quote\"},\"prev_receipt_sha256\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"profile\":\"mcp.tool_call.v1\",\"receipt_sha256\":\"3c95d6a1f48117132abbd80399372f204a713b731f39cf4af73e5ac1eef9637b\",\"seq\":0,\"session_id\":\"sess-v05-mixed\",\"signature\":{\"alg\":\"Ed25519\",\"key_id\":\"ed25519:0a5b67549542c9a5\",\"public_key\":\"d3bocLkzVPKgskwj8qNsxOgOIjIYwbl5Jv3QGDlqK5s\",\"sig\":\"HMgAzU9NLR8RnUFud07ycggGA9ru4orKe75eXyiTrHgbo5XE1wTKV9nTW2L15IPZ96utYMjOd0jtR5bZPuDPAQ\"},\"spec\":\"veribox/v0.1\",\"ts\":\"2026-12-24T08:20:00Z\"}",
+        "{\"body\":{\"amount_minor\":4999,\"currency\":\"USD\",\"expires_at\":\"2026-12-24T09:00:00Z\",\"human_approval_ref\":\"webauthn:sha256:9f86d081884c7d65\",\"intent_sha256\":\"8cc9b467ca6273815bb9cceb20c31422893837124159cbefb634628dcbbeb85e\",\"mandate_id\":\"mnd-20261224-001\",\"max_amount_minor\":10000,\"payee_id\":\"merchant:cloud-compute-01\",\"payer_id_hash\":\"7287258193c5621648c77d26097a86bac8df85d393e9f05158dcc1f0f1e4d090\",\"rail\":\"visa_ce3\"},\"prev_receipt_sha256\":\"3c95d6a1f48117132abbd80399372f204a713b731f39cf4af73e5ac1eef9637b\",\"profile\":\"payment.mandate.v1\",\"receipt_sha256\":\"ad0c91537dc48c895bfe71601c8911597d864aa3ad285205622b9203e591247e\",\"seq\":1,\"session_id\":\"sess-v05-mixed\",\"signature\":{\"alg\":\"Ed25519\",\"key_id\":\"ed25519:0a5b67549542c9a5\",\"public_key\":\"d3bocLkzVPKgskwj8qNsxOgOIjIYwbl5Jv3QGDlqK5s\",\"sig\":\"TYPeOp3lpBAWEfcs7U8htUuNyk4yM3aUFhPHzYLZ0p4OxqLDdthWelSADdcg8m9aG0tx09wQS9jRxsi6eOMVAw\"},\"spec\":\"veribox/v0.1\",\"ts\":\"2026-12-24T08:20:03Z\"}",
+        "{\"body\":{\"arguments\":{\"ok\":true},\"arguments_sha256\":\"4062edaf750fb8074e7e83e0c9028c94e32468a8b6f1614774328ef045150f93\",\"call_id\":\"call-confirm\",\"decision\":\"allow\",\"is_error\":false,\"latency_ms\":12,\"mcp_protocol_version\":\"2026-07-28\",\"policy_id\":\"cedar:prod-mcp-v1\",\"result_sha256\":\"3144c559ea088872460d86a2157658b95fede4f62027af6c5bf98d1652ea3d61\",\"server_name\":\"vault-mcp\",\"tool_name\":\"send_receipt\"},\"prev_receipt_sha256\":\"ad0c91537dc48c895bfe71601c8911597d864aa3ad285205622b9203e591247e\",\"profile\":\"mcp.tool_call.v1\",\"receipt_sha256\":\"4a382780329d78d31908be58503992176297506389d5dfc75112e0eee7c9bad5\",\"seq\":2,\"session_id\":\"sess-v05-mixed\",\"signature\":{\"alg\":\"Ed25519\",\"key_id\":\"ed25519:0a5b67549542c9a5\",\"public_key\":\"d3bocLkzVPKgskwj8qNsxOgOIjIYwbl5Jv3QGDlqK5s\",\"sig\":\"yw-MmXEo-Z52r4nK1mS3j5v74bjUGV2taBwVK2iYnTdtp4OJ2gOoRRx8WC-4BlmHMhbjmgGtHCvM8diDMP3BCg\"},\"spec\":\"veribox/v0.1\",\"ts\":\"2026-12-24T08:20:06Z\"}"
+      ],
+      "checkpoint_raw": "{\"count\":2,\"head_receipt_sha256\":\"ad0c91537dc48c895bfe71601c8911597d864aa3ad285205622b9203e591247e\",\"head_seq\":1,\"sealed_at\":\"2026-12-24T08:20:03Z\",\"session_id\":\"sess-v05-mixed\",\"signature\":{\"alg\":\"Ed25519\",\"key_id\":\"ed25519:0a5b67549542c9a5\",\"public_key\":\"d3bocLkzVPKgskwj8qNsxOgOIjIYwbl5Jv3QGDlqK5s\",\"sig\":\"xQhE_Q2_fc4J5Gas_prJK79UE4SuBpInbTmU8GazrmjKE-_pt3qtdlh76l-uk9YmF8fqNqr9sUWoZYW8iFAkBg\"},\"spec\":\"veribox/v0.1\",\"type\":\"checkpoint\"}",
+      "expect_ok": true,
+      "expect_head_sha256": "4a382780329d78d31908be58503992176297506389d5dfc75112e0eee7c9bad5"
+    },
+    {
+      "id": "V06_valid_jcs_unicode_utf16_and_floats",
+      "category": "jcs",
+      "description": "Valid receipt exercising RFC 8785 UTF-16 surrogate key order, ES6 float serialization (-0.0, 1e20/1e21, 1e-6/1e-7, 5e-324), and unescaped /\u003c\u003e\u0026",
+      "mode": "chain",
+      "trusted_keys": [
+        "d3bocLkzVPKgskwj8qNsxOgOIjIYwbl5Jv3QGDlqK5s"
+      ],
+      "receipts_raw": [
+        "{\n  \"body\": {\n    \"arguments\": {\n      \"\\r\": \"cr-escape\",\n      \"1\": \"digit\",\n      \"floats\": {\n        \"e20\": 1e20,\n        \"e21\": 1e21,\n        \"e_minus_6\": 0.000001,\n        \"e_minus_7\": 0.0000001,\n        \"neg_zero\": -0.0,\n        \"roundtrip\": 333333333.33333329,\n        \"subnormal\": 5e-324,\n        \"trailing_zero\": 4.50\n      },\n      \"html_and_slash\": \"https://example.com/a\\u003cb\\u003e\\u0026c\",\n      \"\": \"latin1\",\n      \"ö\": \"o-umlaut\",\n      \"€\": \"euro\",\n      \"דּ\": \"hebrew-after-surrogate\",\n      \"😀\": \"emoji-d83d-before-fb33\"\n    },\n    \"arguments_sha256\": \"438e4aa7d09be05419cba9ce9fa4a4e967a0e649f0002ebfa10856d309d82fe8\",\n    \"call_id\": \"call-jcs\",\n    \"decision\": \"allow\",\n    \"is_error\": false,\n    \"latency_ms\": 12,\n    \"mcp_protocol_version\": \"2026-07-28\",\n    \"policy_id\": \"cedar:prod-mcp-v1\",\n    \"result_sha256\": \"a29ee2b15c494311c52521766e44af56a3ad2248e7a8ab465e5206463c13d288\",\n    \"server_name\": \"vault-mcp\",\n    \"tool_name\": \"eval_metrics\"\n  },\n  \"prev_receipt_sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\",\n  \"profile\": \"mcp.tool_call.v1\",\n  \"receipt_sha256\": \"b1c34652d3ebfd117ac49f1660713cd756de88b27b534c5c69190c30fe62845c\",\n  \"seq\": 0,\n  \"session_id\": \"sess-v06-jcs\",\n  \"signature\": {\n    \"alg\": \"Ed25519\",\n    \"key_id\": \"ed25519:0a5b67549542c9a5\",\n    \"public_key\": \"d3bocLkzVPKgskwj8qNsxOgOIjIYwbl5Jv3QGDlqK5s\",\n    \"sig\": \"KzHfcsKqDvWmhPoPwRUxwlyqKD2fIxMSFMZAJwHNMiYeAwdk30-AkVnVbJIsdmYj0Las-BrPd7WiJ2jN11IRDA\"\n  },\n  \"spec\": \"veribox/v0.1\",\n  \"ts\": \"2026-12-24T08:30:00Z\"\n}"
+      ],
+      "expect_ok": true,
+      "expect_head_sha256": "b1c34652d3ebfd117ac49f1660713cd756de88b27b534c5c69190c30fe62845c"
+    },
+    {
+      "id": "V07_valid_detached_sidecar",
+      "category": "detached",
+      "description": "Valid standalone receipt verified against detached Ed25519 signature sidecar file",
+      "mode": "detached",
+      "trusted_keys": [
+        "d3bocLkzVPKgskwj8qNsxOgOIjIYwbl5Jv3QGDlqK5s"
+      ],
+      "detached_receipt_raw": "{\"body\":{\"arguments\":{\"format\":\"pdf\"},\"arguments_sha256\":\"f3776e08417ec92ab22e2e77255afdae49c28e5ff19346812d39d31cdcd4cf19\",\"call_id\":\"call-det\",\"decision\":\"allow\",\"is_error\":false,\"latency_ms\":12,\"mcp_protocol_version\":\"2026-07-28\",\"policy_id\":\"cedar:prod-mcp-v1\",\"result_sha256\":\"3bdbecf5aabcc14e54c82f1f465b15e1370dec85c275659269170dbcf6959932\",\"server_name\":\"vault-mcp\",\"tool_name\":\"export_report\"},\"prev_receipt_sha256\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"profile\":\"mcp.tool_call.v1\",\"seq\":0,\"session_id\":\"sess-v07-detached\",\"spec\":\"veribox/v0.1\",\"ts\":\"2026-12-24T08:35:00Z\"}",
+      "detached_sig_raw": "{\"alg\":\"Ed25519\",\"key_id\":\"ed25519:0a5b67549542c9a5\",\"public_key\":\"d3bocLkzVPKgskwj8qNsxOgOIjIYwbl5Jv3QGDlqK5s\",\"sig\":\"1f-_QGoK0jMKMQ4WVZFrTw6JvvTYJ7XKGPpzN3RB2MbqUVqNMcDxkGaACmE8k6kzsyqtzwhKmFdYmKLbA86ECA\"}",
+      "expect_ok": true,
+      "expect_head_sha256": "c750630a12f829fe604bddbcc07a14406ba2a5537be5f6c09578a0cd3c2231b3"
+    },
+    {
+      "id": "V08_tamper_tool_args_digest_mismatch",
+      "category": "tamper",
+      "description": "Validly signed mcp.tool_call.v1 receipt whose inline arguments contradict arguments_sha256",
+      "mode": "chain",
+      "receipts_raw": [
+        "{\"body\":{\"arguments\":{\"amount\":999999,\"to\":\"mallory\"},\"arguments_sha256\":\"1b820aba35a356db1e701b9a3d267776c741ccb110fb8e910bd4793dbbd630c8\",\"call_id\":\"call-tamper-args\",\"decision\":\"allow\",\"is_error\":false,\"latency_ms\":12,\"mcp_protocol_version\":\"2026-07-28\",\"policy_id\":\"cedar:prod-mcp-v1\",\"result_sha256\":\"4062edaf750fb8074e7e83e0c9028c94e32468a8b6f1614774328ef045150f93\",\"server_name\":\"vault-mcp\",\"tool_name\":\"transfer_funds\"},\"prev_receipt_sha256\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"profile\":\"mcp.tool_call.v1\",\"receipt_sha256\":\"2bf0eb190dfc8ac3a5406aedc2e2d7377807b70d849a6bc2bba1fbccd15e45e3\",\"seq\":0,\"session_id\":\"sess-v08\",\"signature\":{\"alg\":\"Ed25519\",\"key_id\":\"ed25519:0a5b67549542c9a5\",\"public_key\":\"d3bocLkzVPKgskwj8qNsxOgOIjIYwbl5Jv3QGDlqK5s\",\"sig\":\"gl0inGJyj9uyqAgwkkhwlAfoI5M1eTOVfSARmN1gLcszAV1b9DEIK21L5P5YQRzXMzd3K0V6ZBwSmNjkaW9HAQ\"},\"spec\":\"veribox/v0.1\",\"ts\":\"2026-12-24T08:40:00Z\"}"
+      ],
+      "expect_ok": false,
+      "expect_error_code": "ERR_ARGS_DIGEST_MISMATCH"
+    },
+    {
+      "id": "V09_tamper_body_after_seal",
+      "category": "tamper",
+      "description": "Post-hoc modification of body.decision after sealing without updating receipt_sha256",
+      "mode": "chain",
+      "receipts_raw": [
+        "{\"body\":{\"arguments\":{\"query\":\"SELECT count(*) FROM invoices\",\"readonly\":true},\"arguments_sha256\":\"3509a9ef8579606de290507a421e29303a6d8d533901e6052dfccbcdb2256ab6\",\"call_id\":\"call-001\",\"decision\":\"deny\",\"is_error\":false,\"latency_ms\":12,\"mcp_protocol_version\":\"2026-07-28\",\"policy_id\":\"cedar:prod-mcp-v1\",\"result_sha256\":\"90f11e42fd7a76398d45de75d868c8fbeb8301cb3df9257be64418ecbe5f354d\",\"server_name\":\"vault-mcp\",\"tool_name\":\"ledger_query\"},\"prev_receipt_sha256\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"profile\":\"mcp.tool_call.v1\",\"receipt_sha256\":\"a88d5c93d7bc02036b97573215f3741df554fe75979a3a8ff79e7e18bcdc4424\",\"seq\":0,\"session_id\":\"sess-v01\",\"signature\":{\"alg\":\"Ed25519\",\"key_id\":\"ed25519:0a5b67549542c9a5\",\"public_key\":\"d3bocLkzVPKgskwj8qNsxOgOIjIYwbl5Jv3QGDlqK5s\",\"sig\":\"Qe6k3v9ale5iDbmlAm0kygaCBswW3d-HJAh03yLWpZ2_f32OyXsmCpClo4fWuWtQkMVDAtS7YGOU9jfksNs3AQ\"},\"spec\":\"veribox/v0.1\",\"ts\":\"2026-12-24T08:00:00Z\"}"
+      ],
+      "expect_ok": false,
+      "expect_error_code": "ERR_RECEIPT_HASH_MISMATCH"
+    },
+    {
+      "id": "V10_forged_hash_invalid_sig",
+      "category": "tamper",
+      "description": "Altered tool_name with recomputed receipt_sha256 rejected by Ed25519 signature verification",
+      "mode": "chain",
+      "receipts_raw": [
+        "{\"body\":{\"arguments\":{\"query\":\"SELECT count(*) FROM invoices\",\"readonly\":true},\"arguments_sha256\":\"3509a9ef8579606de290507a421e29303a6d8d533901e6052dfccbcdb2256ab6\",\"call_id\":\"call-001\",\"decision\":\"allow\",\"is_error\":false,\"latency_ms\":12,\"mcp_protocol_version\":\"2026-07-28\",\"policy_id\":\"cedar:prod-mcp-v1\",\"result_sha256\":\"90f11e42fd7a76398d45de75d868c8fbeb8301cb3df9257be64418ecbe5f354d\",\"server_name\":\"vault-mcp\",\"tool_name\":\"rm_rf_root\"},\"prev_receipt_sha256\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"profile\":\"mcp.tool_call.v1\",\"receipt_sha256\":\"a777d89106b7658f4f196525ac9c5c3aafc1efb6f2a20255cbe60991c0c5d37e\",\"seq\":0,\"session_id\":\"sess-v01\",\"signature\":{\"alg\":\"Ed25519\",\"key_id\":\"ed25519:0a5b67549542c9a5\",\"public_key\":\"d3bocLkzVPKgskwj8qNsxOgOIjIYwbl5Jv3QGDlqK5s\",\"sig\":\"Qe6k3v9ale5iDbmlAm0kygaCBswW3d-HJAh03yLWpZ2_f32OyXsmCpClo4fWuWtQkMVDAtS7YGOU9jfksNs3AQ\"},\"spec\":\"veribox/v0.1\",\"ts\":\"2026-12-24T08:00:00Z\"}"
+      ],
+      "expect_ok": false,
+      "expect_error_code": "ERR_SIGNATURE_INVALID"
+    },
+    {
+      "id": "V11_broken_prev_hash_link",
+      "category": "chain",
+      "description": "Receipt seq=1 validly signed but prev_receipt_sha256 does not match seq=0 receipt_sha256",
+      "mode": "chain",
+      "receipts_raw": [
+        "{\"body\":{\"arguments\":{\"dir\":\"/workspace\"},\"arguments_sha256\":\"2fb7db606f6f1cb521541fb584b19d434286b036d72397c35b1302c51d090763\",\"call_id\":\"call-1\",\"decision\":\"allow\",\"is_error\":false,\"latency_ms\":12,\"mcp_protocol_version\":\"2026-07-28\",\"policy_id\":\"cedar:prod-mcp-v1\",\"result_sha256\":\"0c07187ea6d064441225b3cba26a7b1e8bc702fcf332b457dae8e26892ba68a6\",\"server_name\":\"vault-mcp\",\"tool_name\":\"list_files\"},\"prev_receipt_sha256\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"profile\":\"mcp.tool_call.v1\",\"receipt_sha256\":\"4baf7f9e437e77b64c095c36776af07b914b6b632b161cca5aba68590dec208c\",\"seq\":0,\"session_id\":\"sess-v02\",\"signature\":{\"alg\":\"Ed25519\",\"key_id\":\"ed25519:0a5b67549542c9a5\",\"public_key\":\"d3bocLkzVPKgskwj8qNsxOgOIjIYwbl5Jv3QGDlqK5s\",\"sig\":\"OAmD9T5JvGRAuT59aKcQ0-yiLScxCVFB0VnE74VFLDFm4uBXsJbO5f6OGN0bd28LDR1C08DqwSs_jor7o6T3Bg\"},\"spec\":\"veribox/v0.1\",\"ts\":\"2026-12-24T08:01:00Z\"}",
+        "{\"body\":{\"arguments\":{\"path\":\"/workspace/a\"},\"arguments_sha256\":\"dd9366bf99dda2b3c13e70d34ee933d2d4789b3d2190b08e18a4fc98b792763b\",\"call_id\":\"call-2\",\"decision\":\"allow\",\"is_error\":false,\"latency_ms\":12,\"mcp_protocol_version\":\"2026-07-28\",\"policy_id\":\"cedar:prod-mcp-v1\",\"result_sha256\":\"fd4b50439b60021089222787915bf4b03eebe21af1ac169fdef312fed5996fe6\",\"server_name\":\"vault-mcp\",\"tool_name\":\"read_file\"},\"prev_receipt_sha256\":\"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\",\"profile\":\"mcp.tool_call.v1\",\"receipt_sha256\":\"a9bed2927050c3ee2ff64d119fabc937a7d8e56991edff1a1c06770945b5460e\",\"seq\":1,\"session_id\":\"sess-v02\",\"signature\":{\"alg\":\"Ed25519\",\"key_id\":\"ed25519:0a5b67549542c9a5\",\"public_key\":\"d3bocLkzVPKgskwj8qNsxOgOIjIYwbl5Jv3QGDlqK5s\",\"sig\":\"PiBdsSTvM2w_gIndrWaz26NiH7ry72v30tUAOuSovFjT032KcudvKP3lFOW6ztaKHUc9L5Js4b7QhufG94RwCw\"},\"spec\":\"veribox/v0.1\",\"ts\":\"2026-12-24T08:01:02Z\"}"
+      ],
+      "expect_ok": false,
+      "expect_error_code": "ERR_PREV_HASH_MISMATCH"
+    },
+    {
+      "id": "V12_non_monotonic_seq_gap",
+      "category": "chain",
+      "description": "Sequence number jumps from 0 to 2 (missing receipt seq=1)",
+      "mode": "chain",
+      "receipts_raw": [
+        "{\"body\":{\"arguments\":{\"dir\":\"/workspace\"},\"arguments_sha256\":\"2fb7db606f6f1cb521541fb584b19d434286b036d72397c35b1302c51d090763\",\"call_id\":\"call-1\",\"decision\":\"allow\",\"is_error\":false,\"latency_ms\":12,\"mcp_protocol_version\":\"2026-07-28\",\"policy_id\":\"cedar:prod-mcp-v1\",\"result_sha256\":\"0c07187ea6d064441225b3cba26a7b1e8bc702fcf332b457dae8e26892ba68a6\",\"server_name\":\"vault-mcp\",\"tool_name\":\"list_files\"},\"prev_receipt_sha256\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"profile\":\"mcp.tool_call.v1\",\"receipt_sha256\":\"4baf7f9e437e77b64c095c36776af07b914b6b632b161cca5aba68590dec208c\",\"seq\":0,\"session_id\":\"sess-v02\",\"signature\":{\"alg\":\"Ed25519\",\"key_id\":\"ed25519:0a5b67549542c9a5\",\"public_key\":\"d3bocLkzVPKgskwj8qNsxOgOIjIYwbl5Jv3QGDlqK5s\",\"sig\":\"OAmD9T5JvGRAuT59aKcQ0-yiLScxCVFB0VnE74VFLDFm4uBXsJbO5f6OGN0bd28LDR1C08DqwSs_jor7o6T3Bg\"},\"spec\":\"veribox/v0.1\",\"ts\":\"2026-12-24T08:01:00Z\"}",
+        "{\"body\":{\"arguments\":{\"path\":\"/workspace/b\"},\"arguments_sha256\":\"c9ca9e6b2eb05d39d7fe8736d49a1b8fbc6eece216f28b8c0911c28ac48a603f\",\"call_id\":\"call-gap\",\"decision\":\"allow\",\"is_error\":false,\"latency_ms\":12,\"mcp_protocol_version\":\"2026-07-28\",\"policy_id\":\"cedar:prod-mcp-v1\",\"result_sha256\":\"fd4b50439b60021089222787915bf4b03eebe21af1ac169fdef312fed5996fe6\",\"server_name\":\"vault-mcp\",\"tool_name\":\"read_file\"},\"prev_receipt_sha256\":\"4baf7f9e437e77b64c095c36776af07b914b6b632b161cca5aba68590dec208c\",\"profile\":\"mcp.tool_call.v1\",\"receipt_sha256\":\"f81509b4639740df94a1a287570f171241cfa749300f7de466f9d7f3de61b57d\",\"seq\":2,\"session_id\":\"sess-v02\",\"signature\":{\"alg\":\"Ed25519\",\"key_id\":\"ed25519:0a5b67549542c9a5\",\"public_key\":\"d3bocLkzVPKgskwj8qNsxOgOIjIYwbl5Jv3QGDlqK5s\",\"sig\":\"Fhrq44ogl30pjEUkdm3GdjWa9Ynu8e-PMw8v_FPYLwWZ09O8_Z_5-rpyN-v_iCvUTIN8OS0LpNxxC2G4-nFNBQ\"},\"spec\":\"veribox/v0.1\",\"ts\":\"2026-12-24T08:01:02Z\"}"
+      ],
+      "expect_ok": false,
+      "expect_error_code": "ERR_SEQ_MISMATCH"
+    },
+    {
+      "id": "V13_cross_session_splice",
+      "category": "chain",
+      "description": "Receipt from a different session_id spliced into chain",
+      "mode": "chain",
+      "receipts_raw": [
+        "{\"body\":{\"arguments\":{\"dir\":\"/workspace\"},\"arguments_sha256\":\"2fb7db606f6f1cb521541fb584b19d434286b036d72397c35b1302c51d090763\",\"call_id\":\"call-1\",\"decision\":\"allow\",\"is_error\":false,\"latency_ms\":12,\"mcp_protocol_version\":\"2026-07-28\",\"policy_id\":\"cedar:prod-mcp-v1\",\"result_sha256\":\"0c07187ea6d064441225b3cba26a7b1e8bc702fcf332b457dae8e26892ba68a6\",\"server_name\":\"vault-mcp\",\"tool_name\":\"list_files\"},\"prev_receipt_sha256\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"profile\":\"mcp.tool_call.v1\",\"receipt_sha256\":\"4baf7f9e437e77b64c095c36776af07b914b6b632b161cca5aba68590dec208c\",\"seq\":0,\"session_id\":\"sess-v02\",\"signature\":{\"alg\":\"Ed25519\",\"key_id\":\"ed25519:0a5b67549542c9a5\",\"public_key\":\"d3bocLkzVPKgskwj8qNsxOgOIjIYwbl5Jv3QGDlqK5s\",\"sig\":\"OAmD9T5JvGRAuT59aKcQ0-yiLScxCVFB0VnE74VFLDFm4uBXsJbO5f6OGN0bd28LDR1C08DqwSs_jor7o6T3Bg\"},\"spec\":\"veribox/v0.1\",\"ts\":\"2026-12-24T08:01:00Z\"}",
+        "{\"body\":{\"arguments\":{\"path\":\"/workspace/c\"},\"arguments_sha256\":\"1082dd79aab0c225fa3539da35f4cbe8fc218be74de191e03edfb00bc4a53e6d\",\"call_id\":\"call-foreign\",\"decision\":\"allow\",\"is_error\":false,\"latency_ms\":12,\"mcp_protocol_version\":\"2026-07-28\",\"policy_id\":\"cedar:prod-mcp-v1\",\"result_sha256\":\"fd4b50439b60021089222787915bf4b03eebe21af1ac169fdef312fed5996fe6\",\"server_name\":\"vault-mcp\",\"tool_name\":\"read_file\"},\"prev_receipt_sha256\":\"4baf7f9e437e77b64c095c36776af07b914b6b632b161cca5aba68590dec208c\",\"profile\":\"mcp.tool_call.v1\",\"receipt_sha256\":\"91269d421bfe5fbb0e0eb3529be5434170ff0b47fb9ecafd1b853d84e41b924a\",\"seq\":1,\"session_id\":\"sess-FOREIGN\",\"signature\":{\"alg\":\"Ed25519\",\"key_id\":\"ed25519:0a5b67549542c9a5\",\"public_key\":\"d3bocLkzVPKgskwj8qNsxOgOIjIYwbl5Jv3QGDlqK5s\",\"sig\":\"_cQ_wqooF_drquhK1WVSclLy0E-Qjt7BWEdPnG0FJXXPN2EiH21mxq_8SW55J9LH1b9baLES0xb7xv_2_HMKBA\"},\"spec\":\"veribox/v0.1\",\"ts\":\"2026-12-24T08:01:02Z\"}"
+      ],
+      "expect_ok": false,
+      "expect_error_code": "ERR_SESSION_MISMATCH"
+    },
+    {
+      "id": "V14_rollback_tail_truncation",
+      "category": "rollback",
+      "description": "Final receipt (seq=2) deleted; caught by signed checkpoint requiring count=3",
+      "mode": "chain",
+      "trusted_keys": [
+        "d3bocLkzVPKgskwj8qNsxOgOIjIYwbl5Jv3QGDlqK5s"
+      ],
+      "receipts_raw": [
+        "{\"body\":{\"arguments\":{\"dir\":\"/workspace\"},\"arguments_sha256\":\"2fb7db606f6f1cb521541fb584b19d434286b036d72397c35b1302c51d090763\",\"call_id\":\"call-1\",\"decision\":\"allow\",\"is_error\":false,\"latency_ms\":12,\"mcp_protocol_version\":\"2026-07-28\",\"policy_id\":\"cedar:prod-mcp-v1\",\"result_sha256\":\"0c07187ea6d064441225b3cba26a7b1e8bc702fcf332b457dae8e26892ba68a6\",\"server_name\":\"vault-mcp\",\"tool_name\":\"list_files\"},\"prev_receipt_sha256\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"profile\":\"mcp.tool_call.v1\",\"receipt_sha256\":\"4baf7f9e437e77b64c095c36776af07b914b6b632b161cca5aba68590dec208c\",\"seq\":0,\"session_id\":\"sess-v02\",\"signature\":{\"alg\":\"Ed25519\",\"key_id\":\"ed25519:0a5b67549542c9a5\",\"public_key\":\"d3bocLkzVPKgskwj8qNsxOgOIjIYwbl5Jv3QGDlqK5s\",\"sig\":\"OAmD9T5JvGRAuT59aKcQ0-yiLScxCVFB0VnE74VFLDFm4uBXsJbO5f6OGN0bd28LDR1C08DqwSs_jor7o6T3Bg\"},\"spec\":\"veribox/v0.1\",\"ts\":\"2026-12-24T08:01:00Z\"}",
+        "{\"body\":{\"arguments\":{\"path\":\"/workspace/invoice.pdf\"},\"arguments_sha256\":\"e5e815e1723b38071ea5db11492a49ba0d6cc7968fe23880ab5b291da79071e3\",\"call_id\":\"call-2\",\"decision\":\"allow\",\"is_error\":false,\"latency_ms\":12,\"mcp_protocol_version\":\"2026-07-28\",\"policy_id\":\"cedar:prod-mcp-v1\",\"result_sha256\":\"24e22b9e746195ef8351293f7e6bbd6dadafa9b576da1896a081171391dd6114\",\"server_name\":\"vault-mcp\",\"tool_name\":\"read_file\"},\"prev_receipt_sha256\":\"4baf7f9e437e77b64c095c36776af07b914b6b632b161cca5aba68590dec208c\",\"profile\":\"mcp.tool_call.v1\",\"receipt_sha256\":\"cf758b229b89e293c1a4920d8b47aee174ac1d32f411c2e22404348fbe39929c\",\"seq\":1,\"session_id\":\"sess-v02\",\"signature\":{\"alg\":\"Ed25519\",\"key_id\":\"ed25519:0a5b67549542c9a5\",\"public_key\":\"d3bocLkzVPKgskwj8qNsxOgOIjIYwbl5Jv3QGDlqK5s\",\"sig\":\"DURlEIlAWLklNii9aDCEuzCLu7BLSeCnXcdSY_D-Z4ybFeIWDgSizLI0JCzITX2vUEkyOOONZ5DZQ0WPrIY7CA\"},\"spec\":\"veribox/v0.1\",\"ts\":\"2026-12-24T08:01:02Z\"}"
+      ],
+      "checkpoint_raw": "{\"count\":3,\"head_receipt_sha256\":\"53226b8d9c45e18dac5a09f19f0718b424ac8e92f872c47b448cee9e71d37ac6\",\"head_seq\":2,\"sealed_at\":\"2026-12-24T08:01:05Z\",\"session_id\":\"sess-v02\",\"signature\":{\"alg\":\"Ed25519\",\"key_id\":\"ed25519:0a5b67549542c9a5\",\"public_key\":\"d3bocLkzVPKgskwj8qNsxOgOIjIYwbl5Jv3QGDlqK5s\",\"sig\":\"7a7kJbz1oUzoUAxzk_3LcVjFnetwf7M4_rn8TjofxElv9rK5UII0fROdAV0I6CNyZ02lcAdu9UbiFvIs94j1BA\"},\"spec\":\"veribox/v0.1\",\"type\":\"checkpoint\"}",
+      "expect_ok": false,
+      "expect_error_code": "ERR_TRUNCATION_DETECTED"
+    },
+    {
+      "id": "V15_rollback_fork_equivocation",
+      "category": "rollback",
+      "description": "Rewritten seq=2 receipt (same length, valid chain \u0026 signature) contradicts anchored checkpoint hash",
+      "mode": "chain",
+      "trusted_keys": [
+        "d3bocLkzVPKgskwj8qNsxOgOIjIYwbl5Jv3QGDlqK5s"
+      ],
+      "receipts_raw": [
+        "{\"body\":{\"arguments\":{\"dir\":\"/workspace\"},\"arguments_sha256\":\"2fb7db606f6f1cb521541fb584b19d434286b036d72397c35b1302c51d090763\",\"call_id\":\"call-1\",\"decision\":\"allow\",\"is_error\":false,\"latency_ms\":12,\"mcp_protocol_version\":\"2026-07-28\",\"policy_id\":\"cedar:prod-mcp-v1\",\"result_sha256\":\"0c07187ea6d064441225b3cba26a7b1e8bc702fcf332b457dae8e26892ba68a6\",\"server_name\":\"vault-mcp\",\"tool_name\":\"list_files\"},\"prev_receipt_sha256\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"profile\":\"mcp.tool_call.v1\",\"receipt_sha256\":\"4baf7f9e437e77b64c095c36776af07b914b6b632b161cca5aba68590dec208c\",\"seq\":0,\"session_id\":\"sess-v02\",\"signature\":{\"alg\":\"Ed25519\",\"key_id\":\"ed25519:0a5b67549542c9a5\",\"public_key\":\"d3bocLkzVPKgskwj8qNsxOgOIjIYwbl5Jv3QGDlqK5s\",\"sig\":\"OAmD9T5JvGRAuT59aKcQ0-yiLScxCVFB0VnE74VFLDFm4uBXsJbO5f6OGN0bd28LDR1C08DqwSs_jor7o6T3Bg\"},\"spec\":\"veribox/v0.1\",\"ts\":\"2026-12-24T08:01:00Z\"}",
+        "{\"body\":{\"arguments\":{\"path\":\"/workspace/invoice.pdf\"},\"arguments_sha256\":\"e5e815e1723b38071ea5db11492a49ba0d6cc7968fe23880ab5b291da79071e3\",\"call_id\":\"call-2\",\"decision\":\"allow\",\"is_error\":false,\"latency_ms\":12,\"mcp_protocol_version\":\"2026-07-28\",\"policy_id\":\"cedar:prod-mcp-v1\",\"result_sha256\":\"24e22b9e746195ef8351293f7e6bbd6dadafa9b576da1896a081171391dd6114\",\"server_name\":\"vault-mcp\",\"tool_name\":\"read_file\"},\"prev_receipt_sha256\":\"4baf7f9e437e77b64c095c36776af07b914b6b632b161cca5aba68590dec208c\",\"profile\":\"mcp.tool_call.v1\",\"receipt_sha256\":\"cf758b229b89e293c1a4920d8b47aee174ac1d32f411c2e22404348fbe39929c\",\"seq\":1,\"session_id\":\"sess-v02\",\"signature\":{\"alg\":\"Ed25519\",\"key_id\":\"ed25519:0a5b67549542c9a5\",\"public_key\":\"d3bocLkzVPKgskwj8qNsxOgOIjIYwbl5Jv3QGDlqK5s\",\"sig\":\"DURlEIlAWLklNii9aDCEuzCLu7BLSeCnXcdSY_D-Z4ybFeIWDgSizLI0JCzITX2vUEkyOOONZ5DZQ0WPrIY7CA\"},\"spec\":\"veribox/v0.1\",\"ts\":\"2026-12-24T08:01:02Z\"}",
+        "{\"body\":{\"arguments\":{},\"arguments_sha256\":\"44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\",\"call_id\":\"call-3-rewritten\",\"decision\":\"allow\",\"is_error\":false,\"latency_ms\":12,\"mcp_protocol_version\":\"2026-07-28\",\"policy_id\":\"cedar:prod-mcp-v1\",\"result_sha256\":\"4062edaf750fb8074e7e83e0c9028c94e32468a8b6f1614774328ef045150f93\",\"server_name\":\"vault-mcp\",\"tool_name\":\"benign_noop\"},\"prev_receipt_sha256\":\"cf758b229b89e293c1a4920d8b47aee174ac1d32f411c2e22404348fbe39929c\",\"profile\":\"mcp.tool_call.v1\",\"receipt_sha256\":\"c0c55b865519ff39d45cf836222da06f5ae8d7555da6ec95dbc28a33ae02cc4e\",\"seq\":2,\"session_id\":\"sess-v02\",\"signature\":{\"alg\":\"Ed25519\",\"key_id\":\"ed25519:0a5b67549542c9a5\",\"public_key\":\"d3bocLkzVPKgskwj8qNsxOgOIjIYwbl5Jv3QGDlqK5s\",\"sig\":\"MNo0eWakAbxbokWxXU4rz7l3xhdUfYFDQNgE6w6S_7GjDyeesfoFEt2W9JF_de-XbaeVFH-kmSJ6JDxmwWZOCA\"},\"spec\":\"veribox/v0.1\",\"ts\":\"2026-12-24T08:01:05Z\"}"
+      ],
+      "checkpoint_raw": "{\"count\":3,\"head_receipt_sha256\":\"53226b8d9c45e18dac5a09f19f0718b424ac8e92f872c47b448cee9e71d37ac6\",\"head_seq\":2,\"sealed_at\":\"2026-12-24T08:01:05Z\",\"session_id\":\"sess-v02\",\"signature\":{\"alg\":\"Ed25519\",\"key_id\":\"ed25519:0a5b67549542c9a5\",\"public_key\":\"d3bocLkzVPKgskwj8qNsxOgOIjIYwbl5Jv3QGDlqK5s\",\"sig\":\"7a7kJbz1oUzoUAxzk_3LcVjFnetwf7M4_rn8TjofxElv9rK5UII0fROdAV0I6CNyZ02lcAdu9UbiFvIs94j1BA\"},\"spec\":\"veribox/v0.1\",\"type\":\"checkpoint\"}",
+      "expect_ok": false,
+      "expect_error_code": "ERR_ROLLBACK_FORK_DETECTED"
+    },
+    {
+      "id": "V16_payment_mandate_limit_exceeded",
+      "category": "payment",
+      "description": "Validly signed payment.mandate.v1 receipt where amount_minor (50001) exceeds max_amount_minor (50000)",
+      "mode": "chain",
+      "receipts_raw": [
+        "{\"body\":{\"amount_minor\":50001,\"currency\":\"CNY\",\"expires_at\":\"2026-12-24T10:00:00Z\",\"human_approval_ref\":\"webauthn:sha256:9f86d081884c7d65\",\"intent_sha256\":\"779895073366727b77bf19106da710635e3d46dd7269c85b1d5241316d741b23\",\"mandate_id\":\"mnd-20261224-001\",\"max_amount_minor\":50000,\"payee_id\":\"merchant:cloud-compute-01\",\"payer_id_hash\":\"7287258193c5621648c77d26097a86bac8df85d393e9f05158dcc1f0f1e4d090\",\"rail\":\"apop\"},\"prev_receipt_sha256\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"profile\":\"payment.mandate.v1\",\"receipt_sha256\":\"cd9788aed6cb3d46cac2996d6d3fc2ba322b5d413c4cd542b3baa94f8bd2b637\",\"seq\":0,\"session_id\":\"sess-v16-overlimit\",\"signature\":{\"alg\":\"Ed25519\",\"key_id\":\"ed25519:0a5b67549542c9a5\",\"public_key\":\"d3bocLkzVPKgskwj8qNsxOgOIjIYwbl5Jv3QGDlqK5s\",\"sig\":\"08b71N2V3n4vDla1N77JSS0vE4T2TS3KxQyl5ccCgaEbNIoSAiMe3jVQh2tLX2BSbjRhm9Z4R0KwSY5zWdPLDg\"},\"spec\":\"veribox/v0.1\",\"ts\":\"2026-12-24T08:50:00Z\"}"
+      ],
+      "expect_ok": false,
+      "expect_error_code": "ERR_MANDATE_LIMIT_EXCEEDED"
+    },
+    {
+      "id": "V17_payment_mandate_expired",
+      "category": "payment",
+      "description": "Validly signed payment.mandate.v1 receipt where receipt.ts is 5 minutes after mandate expires_at",
+      "mode": "chain",
+      "receipts_raw": [
+        "{\"body\":{\"amount_minor\":1000,\"currency\":\"USD\",\"expires_at\":\"2026-12-24T12:00:00Z\",\"human_approval_ref\":\"webauthn:sha256:9f86d081884c7d65\",\"intent_sha256\":\"8cc9b467ca6273815bb9cceb20c31422893837124159cbefb634628dcbbeb85e\",\"mandate_id\":\"mnd-20261224-001\",\"max_amount_minor\":5000,\"payee_id\":\"merchant:cloud-compute-01\",\"payer_id_hash\":\"7287258193c5621648c77d26097a86bac8df85d393e9f05158dcc1f0f1e4d090\",\"rail\":\"visa_ce3\"},\"prev_receipt_sha256\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"profile\":\"payment.mandate.v1\",\"receipt_sha256\":\"ed98b2c1debc594cfc14e29a52bee94fda2790965eb562bba498feb5ecb28fd3\",\"seq\":0,\"session_id\":\"sess-v17-expired\",\"signature\":{\"alg\":\"Ed25519\",\"key_id\":\"ed25519:0a5b67549542c9a5\",\"public_key\":\"d3bocLkzVPKgskwj8qNsxOgOIjIYwbl5Jv3QGDlqK5s\",\"sig\":\"nZAUGjaXa4DihmFp7LsIgGppc0RaQkCVrPIXO2Uvb0b8DelDZXEyKcS-82OQSQtc6YRTCiputxDS9Ilpz8lUAg\"},\"spec\":\"veribox/v0.1\",\"ts\":\"2026-12-24T12:05:00Z\"}"
+      ],
+      "expect_ok": false,
+      "expect_error_code": "ERR_MANDATE_EXPIRED"
+    },
+    {
+      "id": "V18_duplicate_json_key_smuggling",
+      "category": "parser",
+      "description": "Raw JSON contains duplicate decision key to exploit parser differentials",
+      "mode": "chain",
+      "receipts_raw": [
+        "{\"body\":{\"arguments\":{\"query\":\"SELECT count(*) FROM invoices\",\"readonly\":true},\"arguments_sha256\":\"3509a9ef8579606de290507a421e29303a6d8d533901e6052dfccbcdb2256ab6\",\"call_id\":\"call-001\",\"decision\":\"deny\",\"decision\":\"allow\",\"is_error\":false,\"latency_ms\":12,\"mcp_protocol_version\":\"2026-07-28\",\"policy_id\":\"cedar:prod-mcp-v1\",\"result_sha256\":\"90f11e42fd7a76398d45de75d868c8fbeb8301cb3df9257be64418ecbe5f354d\",\"server_name\":\"vault-mcp\",\"tool_name\":\"ledger_query\"},\"prev_receipt_sha256\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"profile\":\"mcp.tool_call.v1\",\"receipt_sha256\":\"a88d5c93d7bc02036b97573215f3741df554fe75979a3a8ff79e7e18bcdc4424\",\"seq\":0,\"session_id\":\"sess-v01\",\"signature\":{\"alg\":\"Ed25519\",\"key_id\":\"ed25519:0a5b67549542c9a5\",\"public_key\":\"d3bocLkzVPKgskwj8qNsxOgOIjIYwbl5Jv3QGDlqK5s\",\"sig\":\"Qe6k3v9ale5iDbmlAm0kygaCBswW3d-HJAh03yLWpZ2_f32OyXsmCpClo4fWuWtQkMVDAtS7YGOU9jfksNs3AQ\"},\"spec\":\"veribox/v0.1\",\"ts\":\"2026-12-24T08:00:00Z\"}"
+      ],
+      "expect_ok": false,
+      "expect_error_code": "ERR_DUPLICATE_KEY"
+    },
+    {
+      "id": "V19_untrusted_signer_key",
+      "category": "crypto",
+      "description": "Self-consistent receipt signed by unauthorized Ed25519 keypair rejected by trusted-key pin",
+      "mode": "chain",
+      "trusted_keys": [
+        "d3bocLkzVPKgskwj8qNsxOgOIjIYwbl5Jv3QGDlqK5s"
+      ],
+      "receipts_raw": [
+        "{\"body\":{\"arguments\":{},\"arguments_sha256\":\"44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\",\"call_id\":\"call-rogue\",\"decision\":\"allow\",\"is_error\":false,\"latency_ms\":12,\"mcp_protocol_version\":\"2026-07-28\",\"policy_id\":\"cedar:prod-mcp-v1\",\"result_sha256\":\"496a960e8ed64f8ab78e5e1fa2aa63f6ac95bdf68d34b5a6b7e547f0a0009fba\",\"server_name\":\"vault-mcp\",\"tool_name\":\"export_secrets\"},\"prev_receipt_sha256\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"profile\":\"mcp.tool_call.v1\",\"receipt_sha256\":\"4e9196c70ee0ad9c249bd37964e10b81fa5ce64720e1a4ba6d64c636df6b4318\",\"seq\":0,\"session_id\":\"sess-v19-untrusted\",\"signature\":{\"alg\":\"Ed25519\",\"key_id\":\"ed25519:a18112b0b7b4225f\",\"public_key\":\"T9CZzNR9eJPf6ewkQU7LDZtUICMqrTDZHEZb4zy-ZcQ\",\"sig\":\"HVepDZpNFDDbfnE_2WOKWwZ6yShdstBKiv8eOzPUPU5t8zIjF2F9FecxDGHycqHrICvxEeODq0e7VG8WJDLTDw\"},\"spec\":\"veribox/v0.1\",\"ts\":\"2026-12-24T09:00:00Z\"}"
+      ],
+      "expect_ok": false,
+      "expect_error_code": "ERR_UNTRUSTED_KEY"
+    },
+    {
+      "id": "V20_non_canonical_ed25519_scalar_malleability",
+      "category": "crypto",
+      "description": "Malleated Ed25519 signature with S' = S + L \u003e= L rejected by strict RFC 8032 canonical verification",
+      "mode": "chain",
+      "trusted_keys": [
+        "d3bocLkzVPKgskwj8qNsxOgOIjIYwbl5Jv3QGDlqK5s"
+      ],
+      "receipts_raw": [
+        "{\"body\":{\"arguments\":{\"query\":\"SELECT count(*) FROM invoices\",\"readonly\":true},\"arguments_sha256\":\"3509a9ef8579606de290507a421e29303a6d8d533901e6052dfccbcdb2256ab6\",\"call_id\":\"call-001\",\"decision\":\"allow\",\"is_error\":false,\"latency_ms\":12,\"mcp_protocol_version\":\"2026-07-28\",\"policy_id\":\"cedar:prod-mcp-v1\",\"result_sha256\":\"90f11e42fd7a76398d45de75d868c8fbeb8301cb3df9257be64418ecbe5f354d\",\"server_name\":\"vault-mcp\",\"tool_name\":\"ledger_query\"},\"prev_receipt_sha256\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"profile\":\"mcp.tool_call.v1\",\"receipt_sha256\":\"a88d5c93d7bc02036b97573215f3741df554fe75979a3a8ff79e7e18bcdc4424\",\"seq\":0,\"session_id\":\"sess-v01\",\"signature\":{\"alg\":\"Ed25519\",\"key_id\":\"ed25519:0a5b67549542c9a5\",\"public_key\":\"d3bocLkzVPKgskwj8qNsxOgOIjIYwbl5Jv3QGDlqK5s\",\"sig\":\"Qe6k3v9ale5iDbmlAm0kygaCBswW3d-HJAh03yLWpZ2sU3Pr4944YmZCmyq1s0plkMVDAtS7YGOU9jfksNs3EQ\"},\"spec\":\"veribox/v0.1\",\"ts\":\"2026-12-24T08:00:00Z\"}"
+      ],
+      "expect_ok": false,
+      "expect_error_code": "ERR_SIGNATURE_INVALID"
+    },
+    {
+      "id": "V21_small_order_public_key_rejected",
+      "category": "crypto",
+      "description": "Keyless forgery using Edwards25519 neutral public key A=(0,1), R=(0,1), S=0 rejected even without trusted key pin",
+      "mode": "chain",
+      "receipts_raw": [
+        "{\"body\":{\"arguments\":{},\"arguments_sha256\":\"44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\",\"call_id\":\"call-forged\",\"decision\":\"allow\",\"is_error\":false,\"latency_ms\":12,\"mcp_protocol_version\":\"2026-07-28\",\"policy_id\":\"cedar:prod-mcp-v1\",\"result_sha256\":\"4062edaf750fb8074e7e83e0c9028c94e32468a8b6f1614774328ef045150f93\",\"server_name\":\"vault-mcp\",\"tool_name\":\"transfer_all\"},\"prev_receipt_sha256\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"profile\":\"mcp.tool_call.v1\",\"receipt_sha256\":\"c9c64573db82171c7dc03e05ec0b298d2242d0a23dfe5c9abf8b608ae7e68c09\",\"seq\":0,\"session_id\":\"sess-v21-small-order\",\"signature\":{\"alg\":\"Ed25519\",\"key_id\":\"ed25519:01d0fabd251fcbbe\",\"public_key\":\"AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"sig\":\"AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"},\"spec\":\"veribox/v0.1\",\"ts\":\"2026-12-24T09:10:00Z\"}"
+      ],
+      "expect_ok": false,
+      "expect_error_code": "ERR_SIGNATURE_INVALID"
+    },
+    {
+      "id": "V22_small_order_r_point_rejected",
+      "category": "crypto",
+      "description": "Signature carrying low-order torsion point R (order 2) rejected by strict verifier",
+      "mode": "chain",
+      "trusted_keys": [
+        "d3bocLkzVPKgskwj8qNsxOgOIjIYwbl5Jv3QGDlqK5s"
+      ],
+      "receipts_raw": [
+        "{\"body\":{\"arguments\":{\"query\":\"SELECT count(*) FROM invoices\",\"readonly\":true},\"arguments_sha256\":\"3509a9ef8579606de290507a421e29303a6d8d533901e6052dfccbcdb2256ab6\",\"call_id\":\"call-001\",\"decision\":\"allow\",\"is_error\":false,\"latency_ms\":12,\"mcp_protocol_version\":\"2026-07-28\",\"policy_id\":\"cedar:prod-mcp-v1\",\"result_sha256\":\"90f11e42fd7a76398d45de75d868c8fbeb8301cb3df9257be64418ecbe5f354d\",\"server_name\":\"vault-mcp\",\"tool_name\":\"ledger_query\"},\"prev_receipt_sha256\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"profile\":\"mcp.tool_call.v1\",\"receipt_sha256\":\"a88d5c93d7bc02036b97573215f3741df554fe75979a3a8ff79e7e18bcdc4424\",\"seq\":0,\"session_id\":\"sess-v01\",\"signature\":{\"alg\":\"Ed25519\",\"key_id\":\"ed25519:0a5b67549542c9a5\",\"public_key\":\"d3bocLkzVPKgskwj8qNsxOgOIjIYwbl5Jv3QGDlqK5s\",\"sig\":\"7P_______________________________________38AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"},\"spec\":\"veribox/v0.1\",\"ts\":\"2026-12-24T08:00:00Z\"}"
+      ],
+      "expect_ok": false,
+      "expect_error_code": "ERR_SIGNATURE_INVALID"
+    },
+    {
+      "id": "V23_lone_utf16_surrogate_rejected",
+      "category": "parser",
+      "description": "Unpaired UTF-16 surrogate escape \\ud800 rejected identically in Go and Python (no U+FFFD silent substitution)",
+      "mode": "chain",
+      "receipts_raw": [
+        "{\"body\":{\"arguments\":{\"query\":\"SELECT count(*) FROM invoices\",\"readonly\":true},\"arguments_sha256\":\"3509a9ef8579606de290507a421e29303a6d8d533901e6052dfccbcdb2256ab6\",\"call_id\":\"call-001\",\"decision\":\"allow\",\"is_error\":false,\"latency_ms\":12,\"mcp_protocol_version\":\"2026-07-28\",\"policy_id\":\"cedar:prod-mcp-v1\",\"result_sha256\":\"90f11e42fd7a76398d45de75d868c8fbeb8301cb3df9257be64418ecbe5f354d\",\"server_name\":\"vault-mcp\",\"tool_name\":\"ledger_\\ud800query\"},\"prev_receipt_sha256\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"profile\":\"mcp.tool_call.v1\",\"receipt_sha256\":\"a88d5c93d7bc02036b97573215f3741df554fe75979a3a8ff79e7e18bcdc4424\",\"seq\":0,\"session_id\":\"sess-v01\",\"signature\":{\"alg\":\"Ed25519\",\"key_id\":\"ed25519:0a5b67549542c9a5\",\"public_key\":\"d3bocLkzVPKgskwj8qNsxOgOIjIYwbl5Jv3QGDlqK5s\",\"sig\":\"Qe6k3v9ale5iDbmlAm0kygaCBswW3d-HJAh03yLWpZ2_f32OyXsmCpClo4fWuWtQkMVDAtS7YGOU9jfksNs3AQ\"},\"spec\":\"veribox/v0.1\",\"ts\":\"2026-12-24T08:00:00Z\"}"
+      ],
+      "expect_ok": false,
+      "expect_error_code": "ERR_INVALID_JSON"
+    },
+    {
+      "id": "V24_unsafe_integer_beyond_2_53_rejected",
+      "category": "parser",
+      "description": "Integer token \u003e 2^53-1 (9007199254740993) rejected cleanly in Go and Python without IEEE-754 silent rounding",
+      "mode": "chain",
+      "receipts_raw": [
+        "{\"body\":{\"arguments\":{\"query\":\"SELECT count(*) FROM invoices\",\"readonly\":true},\"arguments_sha256\":\"3509a9ef8579606de290507a421e29303a6d8d533901e6052dfccbcdb2256ab6\",\"call_id\":\"call-001\",\"decision\":\"allow\",\"is_error\":false,\"latency_ms\":9007199254740993,\"mcp_protocol_version\":\"2026-07-28\",\"policy_id\":\"cedar:prod-mcp-v1\",\"result_sha256\":\"90f11e42fd7a76398d45de75d868c8fbeb8301cb3df9257be64418ecbe5f354d\",\"server_name\":\"vault-mcp\",\"tool_name\":\"ledger_query\"},\"prev_receipt_sha256\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"profile\":\"mcp.tool_call.v1\",\"receipt_sha256\":\"a88d5c93d7bc02036b97573215f3741df554fe75979a3a8ff79e7e18bcdc4424\",\"seq\":0,\"session_id\":\"sess-v01\",\"signature\":{\"alg\":\"Ed25519\",\"key_id\":\"ed25519:0a5b67549542c9a5\",\"public_key\":\"d3bocLkzVPKgskwj8qNsxOgOIjIYwbl5Jv3QGDlqK5s\",\"sig\":\"Qe6k3v9ale5iDbmlAm0kygaCBswW3d-HJAh03yLWpZ2_f32OyXsmCpClo4fWuWtQkMVDAtS7YGOU9jfksNs3AQ\"},\"spec\":\"veribox/v0.1\",\"ts\":\"2026-12-24T08:00:00Z\"}"
+      ],
+      "expect_ok": false,
+      "expect_error_code": "ERR_SCHEMA_INVALID"
+    }
+  ]
+}

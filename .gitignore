@@ -1,0 +1,19 @@
+# Go
+go/veribox
+*.test
+*.out
+coverage.out
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+dist/
+build/
+
+# OS / Editor
+.DS_Store
+*.swp

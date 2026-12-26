@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=77.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "veribox"
+version = "0.1.0"
+description = "Cross-privilege append-only receipt recorder, offline Ed25519 verifier, and extraction grounding bridge for AI agents"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["ai-agents", "mcp", "audit-log", "ed25519", "rfc8785", "jcs", "cryptography", "grounding", "payments"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Security :: Cryptography",
+]
+
+[project.urls]
+Homepage = "https://github.com/Ziqi/veribox"
+Repository = "https://github.com/Ziqi/veribox"
+Issues = "https://github.com/Ziqi/veribox/issues"
+
+[project.optional-dependencies]
+fast = ["cryptography>=41.0"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+veribox = "veribox.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py39"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
