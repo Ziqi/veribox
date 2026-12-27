@@ -20,6 +20,7 @@ jobs:
           python-version: "3.12"
       - name: Build wheel and sdist
         run: |
+          export SOURCE_DATE_EPOCH="$(git log -1 --pretty=%ct)"
           python -m pip install --upgrade pip build pytest
           python -m build --outdir dist ./python
       - name: Smoke-test isolated zero-dependency wheel install

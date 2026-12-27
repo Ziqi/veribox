@@ -18,7 +18,7 @@ from .integrations.langextract import verify_annotated_document
 
 MCP_PROTOCOL_VERSION = "2025-11-25"
 SERVER_NAME = "veribox"
-SERVER_VERSION = "0.1.0"
+SERVER_VERSION = "0.1.1"
 MAX_FRAME_BYTES = 4 * 1024 * 1024
 
 _TOOLS = [

@@ -27,7 +27,7 @@ from .integrations.langextract import verify_annotated_document
 from .jcs import canonicalize, decode_strict_json
 from .mcp_server import serve_stdio
 
-CLI_VERSION = "0.1.0"
+CLI_VERSION = "0.1.1"
 
 
 def _write_atomic(target: Path, data: bytes, mode: int = 0o600) -> None:
@@ -208,6 +208,12 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(
         prog="veribox",
         description=f"Append-only receipt recorder and offline verifier ({SPEC_VERSION})",
+    )
+    parser.add_argument(
+        "-V",
+        "--version",
+        action="version",
+        version=f"veribox {CLI_VERSION} (spec {SPEC_VERSION})",
     )
     sub = parser.add_subparsers(dest="command")
 

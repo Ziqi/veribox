@@ -18,7 +18,7 @@ import (
 	"github.com/Ziqi/veribox/go/pkg/veribox"
 )
 
-const cliVersion = "0.1.0"
+const cliVersion = "0.1.1"
 
 func main() {
 	if len(os.Args) < 2 {

@@ -38,7 +38,7 @@ pip install "veribox[fast]"
 ```
 
 ```bash
-go get github.com/Ziqi/veribox/go@v0.1.0
+go get github.com/Ziqi/veribox/go@v0.1.1
 ```
 
 ## 快速上手

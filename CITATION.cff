@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use veribox or its RFC 8785 + Ed25519 receipt format in research or production systems, please cite it as below."
 type: software
 title: "veribox: Cross-Privilege Append-Only Receipt Recorder, Offline Ed25519 Verifier, and Grounding Bridge for AI Agents"
-version: 0.1.0
+version: 0.1.1
 date-released: 2026-12-27
 license: Apache-2.0
 repository-code: "https://github.com/Ziqi/veribox"

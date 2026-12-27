@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "veribox"
-version = "0.1.0"
+version = "0.1.1"
 description = "Cross-privilege append-only receipt recorder, offline Ed25519 verifier, and extraction grounding bridge for AI agents"
 readme = "README.md"
 license = "Apache-2.0"
@@ -21,7 +21,6 @@ classifiers = [
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
-    "Programming Language :: Python :: 3.14",
     "Topic :: Security :: Cryptography",
 ]
 

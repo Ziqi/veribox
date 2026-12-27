@@ -10,9 +10,27 @@ import (
 	"net"
 	"os"
 	"path/filepath"
+	"runtime"
 	"testing"
 	"time"
 )
+
+func shortUnixSocketTempDir(t *testing.T, pattern string) string {
+	t.Helper()
+	if runtime.GOOS == "windows" {
+		t.Skip("POSIX AF_UNIX cross-UID sink test skipped on Windows")
+	}
+	base := ""
+	if runtime.GOOS == "darwin" {
+		base = "/tmp"
+	}
+	dir, err := os.MkdirTemp(base, pattern)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = os.RemoveAll(dir) })
+	return dir
+}
 
 func TestJCSRFC8785SortingAndNumbers(t *testing.T) {
 	in := `{"\ufb33":"hebrew","😀":"emoji","€":"euro","\u00f6":"o-umlaut","\u0080":"ctrl","1":"one","\r":"cr"}`
@@ -58,12 +76,7 @@ func TestJCSRejectsDuplicateKeys(t *testing.T) {
 }
 
 func TestAppendOnlySinkUnixSocketAndTruncationDetection(t *testing.T) {
-	// Use short path under /tmp because macOS AF_UNIX sun_path is capped at 104 bytes.
-	tmpDir, err := os.MkdirTemp("/tmp", "vbox-sink-*")
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer os.RemoveAll(tmpDir)
+	tmpDir := shortUnixSocketTempDir(t, "vbox-sink-*")
 
 	sockPath := filepath.Join(tmpDir, "sink.sock")
 	logPath := filepath.Join(tmpDir, "vault", "session.vbox.jsonl")
@@ -353,11 +366,7 @@ func TestSmallOrderEd25519KeylessForgeryRejected(t *testing.T) {
 }
 
 func TestSinkOversizedFrameReturnsErrorNotSilentEOF(t *testing.T) {
-	tmpDir, err := os.MkdirTemp("/tmp", "vbox-big-*")
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer os.RemoveAll(tmpDir)
+	tmpDir := shortUnixSocketTempDir(t, "vbox-big-*")
 
 	sockPath := filepath.Join(tmpDir, "sink.sock")
 	logPath := filepath.Join(tmpDir, "session.vbox.jsonl")
