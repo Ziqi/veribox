@@ -1,0 +1,15 @@
+{
+  "$schema": "https://glama.ai/mcp/schemas/connector.json",
+  "maintainers": [
+    "Ziqi"
+  ],
+  "name": "veribox",
+  "license": "Apache-2.0",
+  "description": "Zero-dependency read-only stdio MCP server verifying RFC 8785 JCS + SHA-256 + Ed25519 AI agent receipt logs (.vbox.jsonl), detached receipts, and character-offset document groundings.",
+  "repository": "https://github.com/Ziqi/veribox",
+  "tools": [
+    "veribox_verify_chain",
+    "veribox_verify_detached",
+    "veribox_verify_grounding"
+  ]
+}

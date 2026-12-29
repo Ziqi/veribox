@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: Apache-2.0
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties: {}
+    additionalProperties: false
+  commandFunction: |-
+    (config) => ({
+      command: 'uvx',
+      args: ['--from', 'veribox==0.1.1', 'veribox', 'mcp'],
+      env: {}
+    })
+  exampleConfig: {}
